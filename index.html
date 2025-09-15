@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Awesome Digital Clock</title>
+  <style>
+    /* Background styling */
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(-45deg, #ff6b6b, #f8c291, #6a89cc, #38ada9);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+}
+
+/* Clock container */
+.clock-container {
+  text-align: center;
+  padding: 30px 50px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.4);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  animation: fadeIn 2s ease;
+}
+
+/* Digital time */
+.time {
+  font-size: 80px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-shadow: 0 0 20px #00f0ff, 0 0 40px #00f0ff;
+  animation: glow 1.5s infinite alternate;
+}
+
+/* Date below time */
+.date {
+  font-size: 22px;
+  margin-top: 15px;
+  opacity: 0.9;
+}
+
+/* Background gradient animation */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Neon glow animation */
+@keyframes glow {
+  from {
+    text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff, 0 0 40px #00f0ff;
+  }
+  to {
+    text-shadow: 0 0 20px #ff00ff, 0 0 40px #ff00ff, 0 0 60px #ff00ff;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div class="clock-container">
+    <div class="time" id="clock">00:00:00</div>
+    <div class="date" id="date"></div>
+  </div>
+
+  <script >
+    function updateClock() {
+  const now = new Date();
+
+  // Get hours, minutes, seconds
+  let hours = String(now.getHours()).padStart(2, "0");
+  let minutes = String(now.getMinutes()).padStart(2, "0");
+  let seconds = String(now.getSeconds()).padStart(2, "0");
+
+  // Display clock
+  document.getElementById("clock").textContent = `${hours}:${minutes}:${seconds}`;
+
+  // Display date
+  const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  document.getElementById("date").textContent = now.toLocaleDateString(undefined, options);
+}
+
+// Update every second
+setInterval(updateClock, 1000);
+updateClock();
+
+  </script>
+</body>
+</html>
